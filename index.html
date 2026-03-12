@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cut Ade Mutia · personal space</title>
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;  /* Halaman UTAMA TIDAK BISA DISCROLL */
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #f9fafb;
+            color: #171717;
+            line-height: 1.5;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.2rem 2rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;  /* konten utama tidak meluber */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap;
+            padding: 0.2rem 0 0.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #b85a5a, #8f3e3e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            white-space: nowrap;
+        }
+
+        /* ===== NAV MENU DENGAN SEKAT YANG JELAS ===== */
+        .nav-menu {
+            display: flex;
+            gap: 0;
+            font-weight: 600;
+            background: #ffffffd6;
+            padding: 0.3rem 0;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 5px 15px rgba(184,90,90,0.1);
+            border: 1.5px solid #e0b6b6;
+        }
+
+        /* SEKAT VERTIKAL (PEMISAH) DI SETIAP MENU */
+        .nav-menu a {
+            font-size: 1.05rem;
+            color: #2e2e2e;
+            transition: 0.2s;
+            padding: 0.6rem 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-right: 2.5px solid #d99b9b;  /* PEMISAH TAMPAK */
+        }
+
+        /* item terakhir TIDAK ADA sekat */
+        .nav-menu a:last-child {
+            border-right: none;
+        }
+
+        .nav-menu a:hover {
+            color: #b85a5a;
+            background: rgba(184,90,90,0.08);
+        }
+
+        .nav-menu a i {
+            color: #b85a5a;
+            font-size: 1rem;
+        }
+
+        /* Area konten utama yang akan berubah sesuai menu */
+        .main-content {
+            flex: 1;
+            margin: 1rem 0 0.5rem;
+            overflow-y: auto;  /* Konten di dalam area ini bisa di-scroll jika kepanjangan, tapi halaman utama tetap diam */
+            min-height: 0;
+            padding-right: 0.5rem;
+            scroll-behavior: smooth;
+        }
+
+        /* Setiap halaman (beranda, about, kontak) disembunyikan kecuali yang aktif */
+        .page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.3; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Halaman Beranda */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: nowrap;
+            min-height: 300px;
+        }
+
+        .hero-text {
+            flex: 1 1 50%;
+            padding-right: 0.5rem;
+        }
+
+        .hero-text .tagline {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #b85a5a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            background: rgba(184,90,90,0.1);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.7rem;
+            color: #1a1a1a;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            color: #3d3d3d;
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+            font-weight: 300;
+        }
+
+        .hero-image {
+            flex: 0 0 280px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+            border: 3px solid white;
+            background: #f1e0e0;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+            display: block;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #b85a5a;
+            color: white;
+            font-weight: 600;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px -5px rgba(184,90,90,0.5);
+            font-size: 0.95rem;
+            border: 2px solid transparent;
+        }
+
+        .btn i { font-size: 1rem; }
+
+        .btn:hover {
+            background: #9e4747;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #b85a5a;
+            border: 2px solid #b85a5a;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #b85a5a;
+            color: white;
+        }
+
+        /* Halaman About */
+        .about-page {
+            background: #fff6f0;
+            padding: 2rem;
+            border-radius: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-page h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #b85a5a;
+        }
+
+        .about-page p {
+            max-width: 700px;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-page a {
+            color: #b85a5a;
+            font-weight: 500;
+        }
+
+        /* Halaman Kontak - hanya WhatsApp dan Instagram */
+        .contact-page {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            box-shadow: 0 8px 18px -8px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.7);
+            padding: 2rem;
+        }
+
+        .contact-page h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #b85a5a;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details p {
+            font-size: 1.1rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-details i {
+            width: 28px;
+            color: #b85a5a;
+            font-size: 1.4rem;
+        }
+
+        .contact-details a {
+            font-weight: 600;
+            border-bottom: 1px dotted transparent;
+        }
+        .contact-details a:hover {
+            color: #b85a5a;
+            border-bottom-color: #b85a5a;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .social-links a {
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            background: #f1f1f1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .social-links a i { color: #b85a5a; }
+        .social-links a:hover {
+            background: #b85a5a;
+            color: white;
+        }
+        .social-links a:hover i { color: white; }
+
+        /* footer kecil */
+        footer {
+            margin-top: 0.4rem;
+            text-align: center;
+            color: #6f6f6f;
+            font-size: 0.8rem;
+            border-top: 1px dashed #ccc;
+            padding-top: 0.6rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        footer i { color: #b85a5a; }
+
+        /* responsif dipaksa tetap tidak scroll */
+        @media (max-width: 800px) {
+            .hero { gap: 1.5rem; }
+            .hero-text h2 { font-size: 1.8rem; }
+            .hero-image { flex-basis: 220px; }
+            .nav-menu a { padding: 0.5rem 1rem; }
+        }
+
+        @media (max-width: 650px) {
+            .container { padding: 0.8rem 1rem; }
+            .hero { flex-wrap: wrap; justify-content: center; }
+            .hero-image { flex-basis: 200px; }
+            .main-content { overflow-y: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header dengan SEKAT di setiap menu -->
+        <header>
+            <div class="logo">
+                <h1>cutade<span style="color:#b85a5a;">.</span></h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" onclick="switchPage('home'); return false;" class="menu-link active-menu"><i class="fas fa-house"></i> Beranda</a>
+                <a href="#" onclick="switchPage('about'); return false;" class="menu-link"><i class="fas fa-user"></i> About</a>
+                <a href="#" onclick="switchPage('contact'); return false;" class="menu-link"><i class="fas fa-phone"></i> Kontak</a>
+            </nav>
+        </header>
+
+        <!-- Area konten utama yang berubah sesuai menu -->
+        <div class="main-content" id="mainContent">
+            <!-- Halaman Beranda (YouTube, TikTok, Email sudah dihapus) -->
+            <div id="home-page" class="page active">
+                <div class="hero">
+                    <div class="hero-text">
+                        <span class="tagline"><i class="far fa-star"></i> website pribadi</span>
+                        <h2>Siswi SMA Negeri 1 Kalianda yang bersemangat menjadi penyanyi</h2>
+                        <p>
+                            <i class="fas fa-microphone-alt" style="color: #b85a5a;"></i> 
+                            Cut Ade Mutia, setiap hari mengasah suara dan menuli. 
+                            Ingin ngobrol atau kolaborasi? Let's connect!
+                        </p>
+                        <div class="btn-group">
+                            <a href="https://wa.me/6283114584130" class="btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Let's Chat! 💬
+                            </a>
+                            <a href="https://instagram.com/cut_tya_" class="btn btn-outline" target="_blank">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                        </div>
+                        <!-- Link YouTube, TikTok, dan Email dihapus -->
+                    </div>
+                    <div class="hero-image">
+                        <img src="cut.jpeg" alt="Cut Ade Mutia" onerror="this.src='https://via.placeholder.com/400?text=Cut+Mutia'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Halaman About (tetap ada link SoundCloud untuk demo musik) -->
+            <div id="about-page" class="page">
+                <div class="about-page">
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <i class="fas fa-music" style="font-size: 3rem; color: #b85a5a;"></i>
+                        <div>
+                            <h3>✨ tentang saya ✨</h3>
+                            <p>halo saya cut ade mutia, saya seorang siswi di sekolah SMAN 1 Kalianda. 
+                                Selain sekolah, saya juga aktif di ekstrakulikuler paduan suara. Cita-cita: <strong>penyanyi dengan suara yang membekas</strong>.
+                            <p>Saya percaya musik adalah bahasa hati. Setiap nada punya cerita, dan aku ingin membagikannya dengan dunia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Halaman Kontak (Hanya WhatsApp dan Instagram - YouTube, TikTok, Email dihapus) -->
+            <div id="contact-page" class="page">
+                <div class="contact-page">
+                    <h3><i class="fas fa-phone-alt"></i> Hubungi Saya</h3>
+                    <div class="contact-details">
+                        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/6283114584130" target="_blank">+62 831-1458-4130</a></p>
+                        <p><i class="fab fa-instagram"></i> <a href="https://instagram.com/cut_tya_" target="_blank">@cut_tya_</a></p>
+                        <!-- Email, TikTok, YouTube dihapus -->
+                    </div>
+                    <div class="social-links">
+                        <a href="https://wa.me/6283114584130" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a href="https://instagram.com/cut_tya_" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                        <!-- Email, TikTok, YouTube dihapus -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer (YouTube link dihapus, diganti dengan link yang lebih netral) -->
+        <footer>
+            <i class="fas fa-crown"></i> 2026 Cut Ade Mutia – 
+            <span style="color:#b85a5a;">⋆˚✿˖°</span>
+            <i class="fas fa-heart" style="color:#b85a5a;"></i>
+            <a href="#" onclick="switchPage('home'); return false;" style="background:#f0f0f0; padding:0.1rem 0.8rem; border-radius:40px;">↑</a>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi untuk mengganti halaman yang tampil
+        function switchPage(pageName) {
+            // Sembunyikan semua halaman
+            document.getElementById('home-page').classList.remove('active');
+            document.getElementById('about-page').classList.remove('active');
+            document.getElementById('contact-page').classList.remove('active');
+            
+            // Tampilkan halaman yang dipilih
+            document.getElementById(pageName + '-page').classList.add('active');
+            
+            // Update class active pada menu
+            let menuLinks = document.querySelectorAll('.menu-link');
+            menuLinks.forEach(link => {
+                link.classList.remove('active-menu');
+            });
+            
+            // Set class active ke menu yang diklik berdasarkan pageName
+            if (pageName === 'home') {
+                menuLinks[0].classList.add('active-menu');
+            } else if (pageName === 'about') {
+                menuLinks[1].classList.add('active-menu');
+            } else if (pageName === 'contact') {
+                menuLinks[2].classList.add('active-menu');
+            }
+        }
+        
+        // Optional: tambahan styling untuk menu active
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .menu-link.active-menu {
+                background: rgba(184,90,90,0.15);
+                color: #b85a5a !important;
+                font-weight: 700;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
